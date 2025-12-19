@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LokerID</string>
+    <string name="tagline">Informasi Lowongan Kerja Terpercaya</string>
+    
+    <!-- Home Screen -->
+    <string name="greeting">Halo 👋</string>
+    <string name="subtitle">Temukan lowongan kerja sesuai bidangmu</string>
+    <string name="search">Cari</string>
+    <string name="search_hint">Cari berdasarkan posisi atau perusahaan</string>
+    <string name="location">Lokasi</string>
+    <string name="default_location">Semua Lokasi</string>
+    <string name="select_location">Pilih Lokasi</string>
+    <string name="posted_time">Waktu posting</string>
+    
+    <!-- Detail Screen -->
+    <string name="job_detail">Detail Lowongan</string>
+    <string name="job_type">Tipe pekerjaan</string>
+    <string name="job_description">Deskripsi Pekerjaan</string>
+    <string name="qualifications">Kualifikasi</string>
+    <string name="salary">Gaji</string>
+    <string name="view_source">Lihat di Sumber Resmi</string>
+    <string name="full_time">Full-time</string>
+    <string name="posted_format">Diposting %s</string>
+    
+    <!-- Empty State -->
+    <string name="no_jobs_found">Tidak Ada Lowongan</string>
+    <string name="no_jobs_message">Coba ubah filter atau kata kunci pencarian Anda</string>
+    
+    <!-- Error State -->
+    <string name="error">Error</string>
+    <string name="error_message">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="job_not_found">Lowongan tidak ditemukan</string>
+    <string name="cannot_open_link">Tidak dapat membuka tautan</string>
+    <string name="link_not_available">Tautan tidak tersedia</string>
+    
+    <!-- Categories -->
+    <string name="category_all">Semua</string>
+    <string name="category_it">IT</string>
+    <string name="category_design">Design</string>
+    <string name="category_marketing">Marketing</string>
+    <string name="category_finance">Finance</string>
+    <string name="category_hr">HR</string>
+    <string name="category_sales">Sales</string>
+</resources>

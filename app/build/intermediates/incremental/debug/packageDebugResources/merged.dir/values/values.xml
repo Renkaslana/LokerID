@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F8FAFC</color>
+    <color name="badge_background">#EFF6FF</color>
+    <color name="chip_background">#F1F5F9</color>
+    <color name="chip_background_selected">#DBEAFE</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="error">#EF4444</color>
+    <color name="info">#3B82F6</color>
+    <color name="primary">#2563EB</color>
+    <color name="primary_10">#1A2563EB</color>
+    <color name="primary_dark">#1D4ED8</color>
+    <color name="primary_light">#3B82F6</color>
+    <color name="ripple_color">#1A2563EB</color>
+    <color name="search_background">#F1F5F9</color>
+    <color name="secondary">#10B981</color>
+    <color name="secondary_dark">#059669</color>
+    <color name="shimmer_background">#F1F5F9</color>
+    <color name="shimmer_highlight">#E2E8F0</color>
+    <color name="success">#10B981</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="warning">#F59E0B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <string name="app_name">LokerID</string>
+    <string name="cannot_open_link">Tidak dapat membuka tautan</string>
+    <string name="category_all">Semua</string>
+    <string name="category_design">Design</string>
+    <string name="category_finance">Finance</string>
+    <string name="category_hr">HR</string>
+    <string name="category_it">IT</string>
+    <string name="category_marketing">Marketing</string>
+    <string name="category_sales">Sales</string>
+    <string name="default_location">Semua Lokasi</string>
+    <string name="error">Error</string>
+    <string name="error_message">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="full_time">Full-time</string>
+    <string name="greeting">Halo 👋</string>
+    <string name="job_description">Deskripsi Pekerjaan</string>
+    <string name="job_detail">Detail Lowongan</string>
+    <string name="job_not_found">Lowongan tidak ditemukan</string>
+    <string name="job_type">Tipe pekerjaan</string>
+    <string name="link_not_available">Tautan tidak tersedia</string>
+    <string name="location">Lokasi</string>
+    <string name="no_jobs_found">Tidak Ada Lowongan</string>
+    <string name="no_jobs_message">Coba ubah filter atau kata kunci pencarian Anda</string>
+    <string name="posted_format">Diposting %s</string>
+    <string name="posted_time">Waktu posting</string>
+    <string name="qualifications">Kualifikasi</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="salary">Gaji</string>
+    <string name="search">Cari</string>
+    <string name="search_hint">Cari berdasarkan posisi atau perusahaan</string>
+    <string name="select_location">Pilih Lokasi</string>
+    <string name="subtitle">Temukan lowongan kerja sesuai bidangmu</string>
+    <string name="tagline">Informasi Lowongan Kerja Terpercaya</string>
+    <string name="view_source">Lihat di Sumber Resmi</string>
+    <style name="BottomSheetDialogTheme" parent="Theme.Material3.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheetStyle</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+    <style name="BottomSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/white</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.BottomSheet</item>
+    </style>
+    <style name="ShapeAppearance.BottomSheet" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="Theme.LokerID" parent="Theme.Material3.Light.NoActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/primary</item>
+        
+        
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary_dark</item>
+        
+        
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        
+        
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        
+        
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        
+        
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        
+        
+        <item name="android:colorControlHighlight">@color/ripple_color</item>
+    </style>
+    <style name="Theme.LokerID.Splash" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:colorBackground">@color/primary</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:navigationBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
