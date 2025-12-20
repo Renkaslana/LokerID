@@ -1,0 +1,36 @@
+# Files to be updated for JobFinder API Integration
+
+## 1. API Service
+File: app/src/main/java/com/lokerid/app/data/api/JobApiService.kt
+Action: Replace with real JobFinder API endpoints
+
+## 2. Retrofit Client
+File: app/src/main/java/com/lokerid/app/data/api/RetrofitClient.kt
+Action: Update base URL to https://jobfinder-api.vercel.app/
+
+## 3. API Config
+File: app/src/main/java/com/lokerid/app/data/api/ApiConfig.kt
+Action: Update for JobFinder configuration
+
+## 4. Repository
+File: app/src/main/java/com/lokerid/app/data/repository/JobRepository.kt
+Action: Remove mock data, use real API calls
+
+## 5. Mock Data Source
+File: app/src/main/java/com/lokerid/app/data/api/MockJobDataSource.kt
+Action: DELETE this file
+
+## 6. Models
+File: app/src/main/java/com/lokerid/app/data/model/JobDetail.kt
+Status: ALREADY COPIED
+
+File: app/src/main/java/com/lokerid/app/data/model/JobFinderResponse.kt
+Status: CREATED
+
+## 7. ViewModels
+File: app/src/main/java/com/lokerid/app/viewmodel/DetailViewModel.kt
+Action: Add API call for job detail
+
+## 8. Activities
+File: app/src/main/java/com/lokerid/app/ui/detail/DetailActivity.kt
+Action: Update to use DetailViewModel

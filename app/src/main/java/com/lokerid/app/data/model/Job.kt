@@ -39,6 +39,12 @@ data class Job(
     @SerializedName("salary_max")
     val salaryMax: Long? = null,
     
+    @SerializedName("salary_range")
+    val salaryRange: String? = null,
+    
+    @SerializedName("benefits")
+    val benefits: List<String>? = null,
+    
     @SerializedName("source_url")
     val sourceUrl: String
 )

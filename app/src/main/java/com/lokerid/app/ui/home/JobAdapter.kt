@@ -5,9 +5,15 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
+import com.lokerid.app.R
 import com.lokerid.app.data.model.Job
 import com.lokerid.app.databinding.ItemJobBinding
+import com.lokerid.app.utils.CurrencyUtils
 import com.lokerid.app.utils.DateUtils
+import com.lokerid.app.utils.gone
+import com.lokerid.app.utils.visible
+import com.lokerid.app.utils.visibleIf
 
 /**
  * RecyclerView Adapter for job listings
@@ -49,6 +55,32 @@ class JobAdapter(
                 tvCompany.text = job.company
                 tvLocation.text = job.location
                 tvPostedTime.text = DateUtils.getRelativeTimeSpan(job.postedDate)
+                
+                // Display salary if available - use salaryRange from API or format from min/max
+                val salaryText = job.salaryRange ?: CurrencyUtils.formatSalaryRange(job.salaryMin, job.salaryMax)
+                tvSalary.visibleIf(salaryText != null)
+                tvSalary.text = salaryText
+                
+                // Display benefits if available
+                if (!job.benefits.isNullOrEmpty()) {
+                    chipGroupBenefits.visible()
+                    chipGroupBenefits.removeAllViews()
+                    
+                    // Show max 3 benefits in preview
+                    job.benefits.take(3).forEach { benefit ->
+                        val chip = Chip(root.context).apply {
+                            text = benefit
+                            textSize = 11f
+                            isClickable = false
+                            isCheckable = false
+                            setChipBackgroundColorResource(R.color.badge_background)
+                            setTextColor(root.context.getColor(R.color.primary))
+                        }
+                        chipGroupBenefits.addView(chip)
+                    }
+                } else {
+                    chipGroupBenefits.gone()
+                }
             }
         }
     }

@@ -18,6 +18,7 @@ import com.lokerid.app.utils.showToast
 import com.lokerid.app.utils.visible
 import com.lokerid.app.utils.visibleIf
 import com.lokerid.app.viewmodel.DetailViewModel
+import android.util.Log
 
 /**
  * Detail activity showing job details
@@ -53,9 +54,13 @@ class DetailActivity : AppCompatActivity() {
         setupToolbar()
         setupApplyButton()
         setupRetryButton()
+        observeViewModel()
         
-        // Load job from intent extras
+        // Load job from intent extras first (for quick preview)
         loadJobFromIntent()
+        
+        // Then fetch full details from API
+        fetchFullJobDetail()
     }
     
     private fun setupToolbar() {
@@ -72,9 +77,32 @@ class DetailActivity : AppCompatActivity() {
     
     private fun setupRetryButton() {
         binding.btnRetry.setOnClickListener {
-            val jobId = intent.getStringExtra(EXTRA_JOB_ID)
-            if (jobId != null) {
-                viewModel.loadJobDetail(jobId)
+            fetchFullJobDetail()
+        }
+    }
+    
+    private fun fetchFullJobDetail() {
+        val sourceUrl = intent.getStringExtra(EXTRA_JOB_SOURCE_URL)
+        if (sourceUrl != null) {
+            viewModel.loadJobDetail(sourceUrl)
+        }
+    }
+    
+    private fun observeViewModel() {
+        viewModel.jobDetail.observe(this) { resource ->
+            when (resource) {
+                is Resource.Loading<*> -> {
+                    // Keep showing preview, add loading indicator if needed
+                }
+                is Resource.Success<*> -> {
+                    resource.data?.let { jobDetail ->
+                        displayJobDetail(jobDetail as com.lokerid.app.data.model.JobDetail)
+                    }
+                }
+                is Resource.Error<*> -> {
+                    // Keep showing preview from intent, API fetch failed
+                    Log.e("DetailActivity", "Failed to fetch detail: ${resource.message}")
+                }
             }
         }
     }
@@ -107,16 +135,6 @@ class DetailActivity : AppCompatActivity() {
             displayJob(job)
         } else {
             showError(getString(R.string.job_not_found))
-        }
-    }
-    
-    private fun observeViewModel() {
-        viewModel.job.observe(this) { resource ->
-            when (resource) {
-                is Resource.Loading -> showLoading()
-                is Resource.Success -> resource.data?.let { displayJob(it) }
-                is Resource.Error -> showError(resource.message)
-            }
         }
     }
     
@@ -158,6 +176,48 @@ class DetailActivity : AppCompatActivity() {
                     val itemView = LayoutInflater.from(this@DetailActivity)
                         .inflate(R.layout.item_qualification, layoutQualifications, false)
                     itemView.findViewById<TextView>(R.id.tvQualification).text = qualification
+                    layoutQualifications.addView(itemView)
+                }
+            } else {
+                cardQualifications.gone()
+            }
+        }
+    }
+    
+    private fun displayJobDetail(jobDetail: com.lokerid.app.data.model.JobDetail) {
+        sourceUrl = jobDetail.sourceUrl
+        
+        binding.layoutLoading.gone()
+        binding.layoutError.gone()
+        binding.scrollView.visible()
+        binding.cardBottom.visible()
+        
+        binding.apply {
+            // Update with full details from API
+            tvJobTitle.text = jobDetail.jobTitle
+            tvCompany.text = jobDetail.company // Full company name from API
+            tvLocation.text = jobDetail.location
+            tvJobType.text = jobDetail.jobType.ifEmpty { getString(R.string.full_time) }
+            tvPostedDate.text = getString(R.string.posted_format, DateUtils.getRelativeTimeSpan(jobDetail.postedDate))
+            tvDescription.text = jobDetail.description // Full description from API
+            
+            // Salary from API
+            if (!jobDetail.salaryRange.isNullOrEmpty()) {
+                layoutSalary.visible()
+                tvSalary.text = jobDetail.salaryRange
+            } else {
+                layoutSalary.gone()
+            }
+            
+            // Requirements/Qualifications from API
+            if (!jobDetail.requirements.isNullOrEmpty()) {
+                cardQualifications.visible()
+                layoutQualifications.removeAllViews()
+                
+                jobDetail.requirements.forEach { requirement ->
+                    val itemView = LayoutInflater.from(this@DetailActivity)
+                        .inflate(R.layout.item_qualification, layoutQualifications, false)
+                    itemView.findViewById<TextView>(R.id.tvQualification).text = requirement
                     layoutQualifications.addView(itemView)
                 }
             } else {

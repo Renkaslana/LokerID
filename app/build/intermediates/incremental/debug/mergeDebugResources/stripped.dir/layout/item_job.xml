@@ -68,6 +68,21 @@
             android:textSize="14sp"
             tools:text="PT Teknologi Nusantara" />
 
+        <!-- Salary Range -->
+        <TextView
+            android:id="@+id/tvSalary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Rp 5.000.000 - Rp 8.000.000"
+            tools:visibility="visible" />
+
         <!-- Divider -->
         <View
             android:layout_width="match_parent"

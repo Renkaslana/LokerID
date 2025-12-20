@@ -1,4 +1,4 @@
-#Thu Dec 18 14:37:18 WIB 2025
+#Sat Dec 20 07:12:45 WIB 2025
 base.0=C\:\\Users\\DELL\\AndroidStudioProjects\\LokerID\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\DELL\\AndroidStudioProjects\\LokerID\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=C\:\\Users\\DELL\\AndroidStudioProjects\\LokerID\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex

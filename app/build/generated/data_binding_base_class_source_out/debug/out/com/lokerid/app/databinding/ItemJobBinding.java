@@ -34,15 +34,19 @@ public final class ItemJobBinding implements ViewBinding {
   @NonNull
   public final TextView tvPostedTime;
 
+  @NonNull
+  public final TextView tvSalary;
+
   private ItemJobBinding(@NonNull MaterialCardView rootView, @NonNull TextView tvCategory,
       @NonNull TextView tvCompany, @NonNull TextView tvJobTitle, @NonNull TextView tvLocation,
-      @NonNull TextView tvPostedTime) {
+      @NonNull TextView tvPostedTime, @NonNull TextView tvSalary) {
     this.rootView = rootView;
     this.tvCategory = tvCategory;
     this.tvCompany = tvCompany;
     this.tvJobTitle = tvJobTitle;
     this.tvLocation = tvLocation;
     this.tvPostedTime = tvPostedTime;
+    this.tvSalary = tvSalary;
   }
 
   @Override
@@ -102,8 +106,14 @@ public final class ItemJobBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvSalary;
+      TextView tvSalary = ViewBindings.findChildViewById(rootView, id);
+      if (tvSalary == null) {
+        break missingId;
+      }
+
       return new ItemJobBinding((MaterialCardView) rootView, tvCategory, tvCompany, tvJobTitle,
-          tvLocation, tvPostedTime);
+          tvLocation, tvPostedTime, tvSalary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -68,6 +68,51 @@
             android:textSize="14sp"
             tools:text="PT Teknologi Nusantara" />
 
+        <!-- Salary Range -->
+        <TextView
+            android:id="@+id/tvSalary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Rp 5.000.000 - Rp 8.000.000"
+            tools:visibility="visible" />
+
+        <!-- Benefits/Highlights -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupBenefits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            app:chipSpacingHorizontal="6dp"
+            app:singleLine="false"
+            tools:visibility="visible">
+            
+            <!-- Benefits will be added dynamically -->
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gaji Kompetitif"
+                android:textSize="11sp"
+                tools:ignore="HardcodedText" />
+            
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Insentif Menarik"
+                android:textSize="11sp"
+                tools:ignore="HardcodedText" />
+                
+        </com.google.android.material.chip.ChipGroup>
+
         <!-- Divider -->
         <View
             android:layout_width="match_parent"

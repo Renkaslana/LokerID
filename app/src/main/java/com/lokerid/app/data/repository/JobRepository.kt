@@ -1,24 +1,28 @@
 package com.lokerid.app.data.repository
 
-import com.lokerid.app.data.api.MockJobDataSource
+import android.util.Log
 import com.lokerid.app.data.api.RetrofitClient
 import com.lokerid.app.data.model.Job
+import com.lokerid.app.data.model.JobDetail
 import com.lokerid.app.data.model.Resource
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * Repository for handling job data operations
- * Uses mock data for demo purposes, can be switched to real API
+ * Repository untuk mengambil data lowongan dari JobFinder API
+ * 
+ * Endpoint: https://jobfinder-api.vercel.app/api/jobs
  */
 class JobRepository {
     
     private val apiService = RetrofitClient.jobApiService
-    private val useMockData = true // Set to false when using real API
+    
+    companion object {
+        private const val TAG = "JobRepository"
+    }
     
     /**
-     * Get list of jobs with optional filters
+     * Get jobs dari JobFinder API (JobStreet scraper)
      */
     suspend fun getJobs(
         query: String? = null,
@@ -26,69 +30,124 @@ class JobRepository {
         category: String? = null
     ): Resource<List<Job>> = withContext(Dispatchers.IO) {
         try {
-            if (useMockData) {
-                // Simulate network delay
-                delay(1000)
-                val jobs = MockJobDataSource.getJobs(query, location, category)
+            Log.d(TAG, "=== JobFinder API Call ===")
+            Log.d(TAG, "Fetching jobs from JobStreet Indonesia...")
+            
+            val response = apiService.getJobs()
+            
+            if (response.isSuccessful) {
+                var jobs = response.body()?.data?.jobs?.map { it.toJob() } ?: emptyList()
+                Log.d(TAG, "API Success - Found ${jobs.size} jobs")
+                
+                // Filter lokal jika ada query
+                if (!query.isNullOrBlank()) {
+                    jobs = jobs.filter { job ->
+                        job.title.contains(query, ignoreCase = true) ||
+                        job.company.contains(query, ignoreCase = true) ||
+                        job.description.contains(query, ignoreCase = true)
+                    }
+                    Log.d(TAG, "Filtered by query '$query': ${jobs.size} jobs")
+                }
+                
+                // Filter lokal by location
+                if (!location.isNullOrBlank() && location != "Semua Lokasi") {
+                    jobs = jobs.filter { job ->
+                        job.location.contains(location, ignoreCase = true)
+                    }
+                    Log.d(TAG, "Filtered by location '$location': ${jobs.size} jobs")
+                }
+                
+                // Filter lokal by category
+                if (!category.isNullOrBlank() && category != "Semua") {
+                    jobs = jobs.filter { job ->
+                        job.category.contains(category, ignoreCase = true)
+                    }
+                    Log.d(TAG, "Filtered by category '$category': ${jobs.size} jobs")
+                }
+                
+                // Log sample
+                jobs.firstOrNull()?.let { job ->
+                    Log.d(TAG, "Sample job:")
+                    Log.d(TAG, "  - Title: ${job.title}")
+                    Log.d(TAG, "  - Company: ${job.company}")
+                    Log.d(TAG, "  - Location: ${job.location}")
+                }
+                
                 Resource.Success(jobs)
             } else {
-                val response = apiService.getJobs(
-                    query = query,
-                    location = location,
-                    category = category
-                )
-                if (response.isSuccessful) {
-                    response.body()?.let {
-                        Resource.Success(it.jobs)
-                    } ?: Resource.Error("Data kosong")
-                } else {
-                    Resource.Error("Gagal memuat data: ${response.message()}")
-                }
+                Log.e(TAG, "API Error: ${response.code()} - ${response.message()}")
+                Resource.Error("Gagal memuat data: ${response.message()}")
             }
         } catch (e: Exception) {
-            Resource.Error("Terjadi kesalahan: ${e.localizedMessage}")
+            Log.e(TAG, "Exception: ${e.message}", e)
+            Resource.Error("Terjadi kesalahan: ${e.message}")
         }
     }
     
     /**
-     * Get job detail by ID
+     * Get full job detail dari JobFinder API
      */
-    suspend fun getJobDetail(jobId: String): Resource<Job> = withContext(Dispatchers.IO) {
+    suspend fun getJobDetail(jobUrl: String): Resource<JobDetail> = withContext(Dispatchers.IO) {
         try {
-            if (useMockData) {
-                delay(500)
-                val job = MockJobDataSource.getJobById(jobId)
-                if (job != null) {
-                    Resource.Success(job)
+            Log.d(TAG, "=== JobFinder Detail API Call ===")
+            Log.d(TAG, "URL: $jobUrl")
+            
+            val response = apiService.getJobDetail(jobUrl)
+            
+            if (response.isSuccessful) {
+                val jobDetail = response.body()?.data
+                
+                if (jobDetail != null) {
+                    Log.d(TAG, "Detail Success:")
+                    Log.d(TAG, "  - Title: ${jobDetail.jobTitle}")
+                    Log.d(TAG, "  - Company: ${jobDetail.company}")
+                    Log.d(TAG, "  - Description: ${jobDetail.description.length} chars")
+                    
+                    Resource.Success(jobDetail)
                 } else {
-                    Resource.Error("Lowongan tidak ditemukan")
+                    Log.e(TAG, "Detail data is null")
+                    Resource.Error("Data detail tidak tersedia")
                 }
             } else {
-                val response = apiService.getJobDetail(jobId)
-                if (response.isSuccessful) {
-                    response.body()?.let {
-                        Resource.Success(it)
-                    } ?: Resource.Error("Data kosong")
-                } else {
-                    Resource.Error("Gagal memuat detail: ${response.message()}")
-                }
+                Log.e(TAG, "Detail API Error: ${response.code()} - ${response.message()}")
+                Resource.Error("Gagal memuat detail: ${response.message()}")
             }
         } catch (e: Exception) {
-            Resource.Error("Terjadi kesalahan: ${e.localizedMessage}")
+            Log.e(TAG, "Detail Exception: ${e.message}", e)
+            Resource.Error("Terjadi kesalahan: ${e.message}")
         }
     }
     
     /**
-     * Get available locations
+     * Get locations untuk filter UI
      */
     fun getLocations(): List<String> {
-        return MockJobDataSource.getLocations()
+        return listOf(
+            "Semua Lokasi",
+            "Jakarta",
+            "Bandung",
+            "Surabaya",
+            "Yogyakarta",
+            "Semarang",
+            "Medan",
+            "Makassar",
+            "Bali"
+        )
     }
     
     /**
-     * Get available categories
+     * Get categories untuk filter UI
      */
     fun getCategories(): List<String> {
-        return MockJobDataSource.getCategories()
+        return listOf(
+            "Semua",
+            "IT",
+            "Design",
+            "Marketing",
+            "Finance",
+            "Customer Service",
+            "HR",
+            "Sales"
+        )
     }
 }

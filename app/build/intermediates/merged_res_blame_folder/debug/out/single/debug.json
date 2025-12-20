@@ -1,138 +1,142 @@
 [
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_slide_in_left.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/slide_in_left.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_item_job_shimmer.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\item_job_shimmer.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_briefcase.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_briefcase.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_launcher_background.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_item_location.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/item_location.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_fade_out.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\fade_out.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_arrow_down.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_arrow_down.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_slide_up.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\slide_up.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_check.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_check.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_empty.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_empty.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_slide_in_right.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/slide_in_right.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_logo.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_logo.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_item_job_shimmer.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/item_job_shimmer.xml"
-    },
-    {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_slide_out_left.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\slide_out_left.xml"
     },
     {
         "merged": "com.lokerid.app-merged_res-41:/layout_item_job.xml.flat",
         "source": "com.lokerid.app-main-43:/layout/item_job.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_activity_detail.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/activity_detail.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_item_location.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\item_location.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_fade_in.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/fade_in.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_shimmer_placeholder.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\shimmer_placeholder.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_launcher_background.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_logo.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_logo.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_fade_in.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\fade_in.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.lokerid.app-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_back.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/color_chip_background_selector.xml.flat",
-        "source": "com.lokerid.app-main-43:/color/chip_background_selector.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_slide_in_left.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\slide_in_left.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_shimmer_placeholder.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/shimmer_placeholder.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_check.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_check.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_time.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_time.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_search.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_search.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_slide_out_left.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/slide_out_left.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_dialog_location.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\dialog_location.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_external_link.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_external_link.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_slide_in_right.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\slide_in_right.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_money.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_money.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_activity_splash.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/activity_splash.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\mipmap-anydpi-v26\\ic_launcher.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_error.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_error.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_briefcase.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_briefcase.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_empty.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_empty.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\anim_slide_out_right.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\anim\\slide_out_right.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.lokerid.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_item_job.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\item_job.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_search.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_search.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\color_chip_background_selector.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\color\\chip_background_selector.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_activity_home.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/activity_home.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_activity_home.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\activity_home.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/color_chip_text_selector.xml.flat",
-        "source": "com.lokerid.app-main-43:/color/chip_text_selector.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_location.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_location.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_dialog_location.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/dialog_location.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_time.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_time.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_slide_out_right.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/slide_out_right.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\color_chip_text_selector.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\color\\chip_text_selector.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_back.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_back.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_arrow_down.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_arrow_down.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/drawable_ic_location.xml.flat",
-        "source": "com.lokerid.app-main-43:/drawable/ic_location.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_error.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_error.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/layout_item_qualification.xml.flat",
-        "source": "com.lokerid.app-main-43:/layout/item_qualification.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_money.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_money.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_slide_up.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/slide_up.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\drawable_ic_external_link.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\drawable\\ic_external_link.xml"
     },
     {
-        "merged": "com.lokerid.app-merged_res-41:/anim_fade_out.xml.flat",
-        "source": "com.lokerid.app-main-43:/anim/fade_out.xml"
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_item_qualification.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\item_qualification.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-merged_res-41:\\layout_activity_detail.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.2\\com.lokerid.app-main-43:\\layout\\activity_detail.xml"
     }
 ]

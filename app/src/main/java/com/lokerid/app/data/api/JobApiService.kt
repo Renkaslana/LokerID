@@ -1,34 +1,32 @@
 package com.lokerid.app.data.api
 
-import com.lokerid.app.data.model.Job
-import com.lokerid.app.data.model.JobResponse
+import com.lokerid.app.data.model.JobDetailResponse
+import com.lokerid.app.data.model.JobFinderResponse
 import retrofit2.Response
 import retrofit2.http.GET
-import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
- * Retrofit API Service interface for job listings
+ * JobStreet API Service (JobFinder API)
+ * 
+ * Base URL: https://jobfinder-api.vercel.app/
+ * Endpoints:
+ * - /api/jobs - List 30 jobs (preview)
+ * - /api/job?url=... - Full job detail
  */
 interface JobApiService {
     
-    @GET("jobs")
-    suspend fun getJobs(
-        @Query("query") query: String? = null,
-        @Query("location") location: String? = null,
-        @Query("category") category: String? = null,
-        @Query("page") page: Int = 1,
-        @Query("per_page") perPage: Int = 20
-    ): Response<JobResponse>
+    /**
+     * Get jobs list from JobStreet Indonesia
+     */
+    @GET("api/jobs")
+    suspend fun getJobs(): Response<JobFinderResponse>
     
-    @GET("jobs/{id}")
+    /**
+     * Get full job detail by JobStreet URL
+     */
+    @GET("api/job")
     suspend fun getJobDetail(
-        @Path("id") jobId: String
-    ): Response<Job>
-    
-    @GET("jobs/categories")
-    suspend fun getCategories(): Response<List<String>>
-    
-    @GET("jobs/locations")
-    suspend fun getLocations(): Response<List<String>>
+        @Query("url") url: String
+    ): Response<JobDetailResponse>
 }
