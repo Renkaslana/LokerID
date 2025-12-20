@@ -105,6 +105,9 @@ data class JobSearchResult(
     @SerializedName("postedAgo")
     val postedAgo: String,
     
+    @SerializedName("status")
+    val status: String? = null,
+    
     @SerializedName("detailUrl")
     val detailUrl: String,
     
@@ -127,6 +130,7 @@ data class JobSearchResult(
             category = category,
             jobType = extractJobType(description),
             postedDate = postedAgo,
+            status = status,
             description = description ?: "Lihat detail untuk informasi lengkap",
             qualifications = null, // Available in detail endpoint
             salaryMin = extractSalaryMin(salary),

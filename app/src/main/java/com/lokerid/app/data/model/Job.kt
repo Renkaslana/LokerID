@@ -27,6 +27,9 @@ data class Job(
     @SerializedName("posted_date")
     val postedDate: String,
     
+    @SerializedName("status")
+    val status: String? = null,
+    
     @SerializedName("description")
     val description: String,
     

@@ -68,12 +68,13 @@ class HomeViewModel : ViewModel() {
                 is Resource.Success -> {
                     val (allJobs, classifications) = result.data!!
                     
-                    // Filter urgent jobs (yang ada status badge)
+                    // Filter urgent jobs (posted within 7 days or has urgent status)
                     val urgent = allJobs.filter { job ->
-                        !job.status.isNullOrBlank() && (
+                        val daysAgo = parsePostedDate(job.postedDate)
+                        daysAgo <= 7 || (!job.status.isNullOrBlank() && (
                             job.status.contains("segera", ignoreCase = true) ||
                             job.status.contains("berakhir", ignoreCase = true)
-                        )
+                        ))
                     }
                     
                     // Sort all jobs by posted date (newest first)
