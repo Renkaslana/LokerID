@@ -88,28 +88,28 @@ data class Classification(
  */
 data class JobSearchResult(
     @SerializedName("title")
-    val title: String,
+    val title: String? = null,
     
     @SerializedName("company")
-    val company: String,
+    val company: String? = null,
     
     @SerializedName("location")
-    val location: String,
+    val location: String? = null,
     
     @SerializedName("category")
-    val category: String,
+    val category: String? = null,
     
     @SerializedName("salary")
     val salary: String? = null,
     
     @SerializedName("postedAgo")
-    val postedAgo: String,
+    val postedAgo: String? = null,
     
     @SerializedName("status")
     val status: String? = null,
     
     @SerializedName("detailUrl")
-    val detailUrl: String,
+    val detailUrl: String? = null,
     
     @SerializedName("description")
     val description: String? = null
@@ -118,18 +118,23 @@ data class JobSearchResult(
      * Convert to Job model for UI compatibility
      */
     fun toJob(): Job {
-        // Generate ID from URL
-        val id = detailUrl.substringAfterLast("/").substringBefore("?")
+        // Generate ID from URL with null-safe handling
+        val id = try {
+            detailUrl?.substringAfterLast("/")?.substringBefore("?") 
+                ?: "job-${System.currentTimeMillis()}"
+        } catch (e: Exception) {
+            "job-${System.currentTimeMillis()}"
+        }
         
         return Job(
             id = id,
-            title = title,
-            company = if (company.isNotBlank() && company != "N/A" && company != "Perusahaan Rahasia") 
+            title = title ?: "Lowongan Kerja",
+            company = if (!company.isNullOrBlank() && company != "N/A" && company != "Perusahaan Rahasia") 
                 company else "Perusahaan",
-            location = location.ifBlank { "Indonesia" },
-            category = category,
+            location = location?.ifBlank { "Indonesia" } ?: "Indonesia",
+            category = category ?: "Umum",
             jobType = extractJobType(description),
-            postedDate = postedAgo,
+            postedDate = postedAgo ?: "Baru saja",
             status = status,
             description = description ?: "Lihat detail untuk informasi lengkap",
             qualifications = null, // Available in detail endpoint
