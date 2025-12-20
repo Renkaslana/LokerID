@@ -27,6 +27,11 @@
         </activity>
         
         <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.LokerID" />
+        
+        <activity
             android:name=".ui.home.HomeActivity"
             android:exported="false"
             android:theme="@style/Theme.LokerID" />
@@ -34,7 +39,13 @@
         <activity
             android:name=".ui.detail.DetailActivity"
             android:exported="false"
-            android:parentActivityName=".ui.home.HomeActivity"
+            android:parentActivityName=".ui.main.MainActivity"
+            android:theme="@style/Theme.LokerID" />
+            
+        <activity
+            android:name=".ui.tipskarir.ArticleDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.main.MainActivity"
             android:theme="@style/Theme.LokerID" />
 
     </application>

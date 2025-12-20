@@ -12,11 +12,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.lokerid.app.R
 import com.lokerid.app.databinding.ActivitySplashBinding
-import com.lokerid.app.ui.home.HomeActivity
+import com.lokerid.app.ui.main.MainActivity
 
 /**
  * Splash screen activity
- * Shows app logo and navigates to HomeActivity after delay
+ * Shows app logo and navigates to MainActivity after delay
  */
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : AppCompatActivity() {
@@ -63,11 +63,17 @@ class SplashActivity : AppCompatActivity() {
     }
     
     private fun navigateToHome() {
-        val intent = Intent(this, HomeActivity::class.java)
+        val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
         
         // Apply transition animation
-        overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_OPEN,
+                R.anim.fade_in, R.anim.fade_out)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
+        }
         
         finish()
     }

@@ -74,29 +74,9 @@ class HomeActivity : AppCompatActivity() {
     }
     
     private fun setupCategoryChips() {
-        val categories = viewModel.categories
-        
-        binding.chipGroupCategory.removeAllViews()
-        
-        categories.forEachIndexed { index, category ->
-            val chip = Chip(this).apply {
-                id = View.generateViewId()
-                text = category
-                isCheckable = true
-                isChecked = index == 0 // First chip selected by default
-                
-                setChipBackgroundColorResource(R.color.chip_background_selector)
-                setTextColor(resources.getColorStateList(R.color.chip_text_selector, theme))
-                chipStrokeWidth = 0f
-                
-                setOnCheckedChangeListener { _, isChecked ->
-                    if (isChecked) {
-                        viewModel.setCategory(category)
-                    }
-                }
-            }
-            binding.chipGroupCategory.addView(chip)
-        }
+        // Categories are now dynamic from API
+        // Only show chips after search results come in
+        // This is handled by observeViewModel()
     }
     
     private fun setupLocationSelector() {
@@ -204,6 +184,12 @@ class HomeActivity : AppCompatActivity() {
             job.qualifications?.let { putExtra(DetailActivity.EXTRA_JOB_QUALIFICATIONS, ArrayList(it)) }
         }
         startActivity(intent)
-        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_OPEN,
+                R.anim.slide_in_right, R.anim.slide_out_left)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+        }
     }
 }

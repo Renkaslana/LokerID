@@ -8,6 +8,7 @@
     <string name="subtitle">Temukan lowongan kerja sesuai bidangmu</string>
     <string name="search">Cari</string>
     <string name="search_hint">Cari berdasarkan posisi atau perusahaan</string>
+    <string name="search_location_hint">Cari berdasarkan lokasi (e.g., Tegal, Purwokerto)</string>
     <string name="location">Lokasi</string>
     <string name="default_location">Semua Lokasi</string>
     <string name="select_location">Pilih Lokasi</string>
@@ -35,7 +36,7 @@
     <string name="cannot_open_link">Tidak dapat membuka tautan</string>
     <string name="link_not_available">Tautan tidak tersedia</string>
     
-    <!-- Categories -->
+    <!-- Categories (JobStreet Classification) -->
     <string name="category_all">Semua</string>
     <string name="category_it">IT</string>
     <string name="category_design">Design</string>
@@ -43,4 +44,23 @@
     <string name="category_finance">Finance</string>
     <string name="category_hr">HR</string>
     <string name="category_sales">Sales</string>
+    <string name="category_customer_service">Customer Service</string>
+    <string name="category_operations">Operations</string>
+    <string name="category_engineering">Engineering</string>
+    <string name="category_healthcare">Healthcare</string>
+    <string name="category_education">Education</string>
+    <string name="category_legal">Legal</string>
+    <string name="category_banking">Banking</string>
+    <string name="category_retail">Retail</string>
+    <string name="category_hospitality">Hospitality</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_jobs">Jobs</string>
+    <string name="nav_tips_karir">Tips Karir</string>
+    <string name="nav_pengaturan">Pengaturan</string>
+    
+    <!-- Jobs Fragment -->
+    <string name="job_result_count">%d lowongan ditemukan</string>
+    
 </resources>

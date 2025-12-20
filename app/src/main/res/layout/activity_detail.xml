@@ -23,7 +23,20 @@
             app:navigationIcon="@drawable/ic_back"
             app:navigationIconTint="@color/text_primary"
             app:title="@string/job_detail"
-            app:titleTextColor="@color/text_primary" />
+            app:titleTextColor="@color/text_primary">
+            
+            <!-- Small Progress Indicator for Background Loading -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:visibility="gone"
+                android:indeterminateTint="@color/primary"
+                tools:visibility="visible" />
+            
+        </com.google.android.material.appbar.MaterialToolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 

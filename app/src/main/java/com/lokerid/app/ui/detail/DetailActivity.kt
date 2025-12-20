@@ -92,16 +92,21 @@ class DetailActivity : AppCompatActivity() {
         viewModel.jobDetail.observe(this) { resource ->
             when (resource) {
                 is Resource.Loading<*> -> {
-                    // Keep showing preview, add loading indicator if needed
+                    // Show small loading indicator while fetching full detail
+                    binding.progressBar.visible()
                 }
                 is Resource.Success<*> -> {
+                    binding.progressBar.gone()
                     resource.data?.let { jobDetail ->
+                        // Update dengan full detail dari API (lebih lengkap)
                         displayJobDetail(jobDetail as com.lokerid.app.data.model.JobDetail)
                     }
                 }
                 is Resource.Error<*> -> {
-                    // Keep showing preview from intent, API fetch failed
+                    binding.progressBar.gone()
+                    // Keep preview from intent, user tetap bisa lihat info dasar
                     Log.e("DetailActivity", "Failed to fetch detail: ${resource.message}")
+                    // Optional: show snackbar bahwa beberapa info mungkin tidak lengkap
                 }
             }
         }
@@ -145,9 +150,14 @@ class DetailActivity : AppCompatActivity() {
         binding.cardBottom.gone()
     }
     
+    /**
+     * Display job preview data (instant load from intent)
+     * Ini akan ditampilkan dulu sementara menunggu full detail dari API
+     */
     private fun displayJob(job: Job) {
         sourceUrl = job.sourceUrl
         
+        // Hide loading, show content immediately (INSTANT!)
         binding.layoutLoading.gone()
         binding.layoutError.gone()
         binding.scrollView.visible()
@@ -160,14 +170,20 @@ class DetailActivity : AppCompatActivity() {
             tvLocation.text = job.location
             tvJobType.text = job.jobType ?: getString(R.string.full_time)
             tvPostedDate.text = getString(R.string.posted_format, DateUtils.getRelativeTimeSpan(job.postedDate))
-            tvDescription.text = job.description
             
-            // Salary
+            // Preview description (dari list preview)
+            if (job.description.isNotBlank()) {
+                tvDescription.text = job.description
+            } else {
+                tvDescription.text = "Memuat deskripsi lengkap..."
+            }
+            
+            // Salary dari preview
             val salaryText = CurrencyUtils.formatSalaryRange(job.salaryMin, job.salaryMax)
             layoutSalary.visibleIf(salaryText != null)
             tvSalary.text = salaryText
             
-            // Qualifications
+            // Qualifications (jika ada dari preview)
             if (!job.qualifications.isNullOrEmpty()) {
                 cardQualifications.visible()
                 layoutQualifications.removeAllViews()
@@ -182,26 +198,30 @@ class DetailActivity : AppCompatActivity() {
                 cardQualifications.gone()
             }
         }
+        
+        // Setelah preview ditampilkan, fetch full detail di background
+        Log.d("DetailActivity", "Preview displayed, fetching full detail in background...")
     }
     
+    /**
+     * Update dengan full detail dari API (lebih lengkap dari preview)
+     * Ini akan meng-update data yang sudah ditampilkan sebelumnya
+     */
     private fun displayJobDetail(jobDetail: com.lokerid.app.data.model.JobDetail) {
         sourceUrl = jobDetail.sourceUrl
         
-        binding.layoutLoading.gone()
-        binding.layoutError.gone()
-        binding.scrollView.visible()
-        binding.cardBottom.visible()
-        
         binding.apply {
-            // Update with full details from API
+            // Update dengan full details dari API (lebih akurat & lengkap)
             tvJobTitle.text = jobDetail.jobTitle
-            tvCompany.text = jobDetail.company // Full company name from API
+            tvCompany.text = jobDetail.company // Company name lengkap dari scraping
             tvLocation.text = jobDetail.location
             tvJobType.text = jobDetail.jobType.ifEmpty { getString(R.string.full_time) }
             tvPostedDate.text = getString(R.string.posted_format, DateUtils.getRelativeTimeSpan(jobDetail.postedDate))
-            tvDescription.text = jobDetail.description // Full description from API
             
-            // Salary from API
+            // Full description dari API (lebih lengkap dari preview)
+            tvDescription.text = jobDetail.description
+            
+            // Salary dari API (bisa lebih detail)
             if (!jobDetail.salaryRange.isNullOrEmpty()) {
                 layoutSalary.visible()
                 tvSalary.text = jobDetail.salaryRange
@@ -209,7 +229,7 @@ class DetailActivity : AppCompatActivity() {
                 layoutSalary.gone()
             }
             
-            // Requirements/Qualifications from API
+            // Requirements/Qualifications lengkap dari API
             if (!jobDetail.requirements.isNullOrEmpty()) {
                 cardQualifications.visible()
                 layoutQualifications.removeAllViews()
@@ -224,6 +244,8 @@ class DetailActivity : AppCompatActivity() {
                 cardQualifications.gone()
             }
         }
+        
+        Log.d("DetailActivity", "Full detail loaded and displayed")
     }
     
     private fun showError(message: String?) {
@@ -247,6 +269,12 @@ class DetailActivity : AppCompatActivity() {
     
     override fun finish() {
         super.finish()
-        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_CLOSE, 
+                R.anim.slide_in_left, R.anim.slide_out_right)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
     }
 }

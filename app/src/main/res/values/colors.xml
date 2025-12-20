@@ -6,6 +6,10 @@
     <color name="primary_light">#3B82F6</color>
     <color name="primary_10">#1A2563EB</color>
     
+    <!-- Purple Colors for Tips -->
+    <color name="purple_50">#F5F3FF</color>
+    <color name="purple_700">#7C3AED</color>
+    
     <!-- Secondary Colors -->
     <color name="secondary">#10B981</color>
     <color name="secondary_dark">#059669</color>
